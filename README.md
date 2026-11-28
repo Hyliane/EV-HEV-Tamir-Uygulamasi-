@@ -65,7 +65,7 @@ Elektrikli ve hibrit taşıtların arıza tespiti klasik mekanik araçlardan tam
 - **Masaüstü:** Depodaki (veya **Releases** bölümündeki) `EV_HEV_Tamir_ve_Egitim_Merkezi.exe` dosyasına çift tıklamanız yeterlidir.
 - **Tarayıcı (Web Stüdyo):** `web_studyo/index.html` dosyasını herhangi bir modern tarayıcıda açın.
 
-### 2) Kaynak Koddan Derleme (Visual Studio Gerekmez)<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/4f5425b1-2626-46b5-98f7-5482dc03d368" />
+### 2) Kaynak Koddan Derleme (Visual Studio Gerekmez)
 
 Proje, Windows içinde hazır bulunan .NET Framework C# derleyicisi (`csc.exe`) ile tek komutla derlenir. Kök dizindeki **`Derle_ve_Calistir.bat`** dosyasına çift tıklayabilir veya PowerShell'de şu komutları kullanabilirsiniz:
 
