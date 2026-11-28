@@ -1,2 +1,127 @@
-# New folder (3)
+<div align="center">
 
+# ⚡ EV & HEV Stüdyo
+### Elektrikli, Hibrit ve Yakıt Hücreli Araçlar İçin İnteraktif Eğitim, Arıza Teşhis Simülatörü & Atölye Rehberi
+
+![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20HTML5%20Web-2563EB?style=for-the-badge)
+![Tech](https://img.shields.io/badge/Altyap%C4%B1-C%23%20WinForms%20%2B%20Vanilla%20JS-0D9488?style=for-the-badge)
+![Offline](https://img.shields.io/badge/%C3%87al%C4%B1%C5%9Fma-%25100%20%C3%87evrimd%C4%B1%C5%9F%C4%B1%20%26%20Kurulumsuz-059669?style=for-the-badge)
+![Theme](https://img.shields.io/badge/Tema-Ayd%C4%B1nl%C4%B1k%20%26%20Gece%20Modu-475569?style=for-the-badge)
+
+**Yüksek gerilim (HV) güvenliğinden canlı 14 blok batarya analizine, tıklanabilir devre şemasından sanal arıza bulma oyununa kadar atölyede ve sınıfta tek ekranda uzmanlaşın.**
+
+[🚀 Hızlı Başlangıç](#-h%C4%B1zl%C4%B1-ba%C5%9Flang%C4%B1%C3%A7) • [🧩 Tüm Modüller](#-neler-var-mod%C3%BCller-ve-veri-kapsam%C4%B1) • [🌐 Web Stüdyo](#-github-pages-ile-%C3%BCcretsiz-canl%C4%B1-yay%C4%B1n) • [⚠️ Güvenlik](#%EF%B8%8F-y%C3%BCksek-gerilim-hv-g%C3%BCvenlik-ve-e%C4%9Fitim-uyar%C4%B1s%C4%B1)
+
+</div>
+
+---
+
+## ✨ Neden EV & HEV Stüdyo?
+
+Elektrikli ve hibrit taşıtların arıza tespiti klasik mekanik araçlardan tamamen farklıdır; yanlış bir sıvı, hatalı bir multimetre kademesi veya atlanan bir HV kilidi ciddi hasara yol açabilir. **EV & HEV Stüdyo** iki ayrı sürümle aynı veritabanını sunar:
+
+- 🖥️ **Windows Masaüstü Uygulaması (`.exe`):** Ekstra runtime veya kurulum gerektirmeden doğrudan çalışır; canlı çizimli DSO osiloskop, animasyonlu eCVT gezegen dişli simülatörü ve gelişmiş laboratuvarlar içerir.
+- 🌐 **HTML5 Web Stüdyo (`web_studyo/index.html`):** Hiçbir sunucu kurmadan doğrudan tarayıcıda çevrimdışı çalışır; GitHub Pages üzerinden tek tıkla paylaşılabilir.
+- ☀️ **Okuma Dostu Çift Tema:** Uzun teknik okumalar için yorucu olmayan **Sade Aydınlık** ve atölye/akşam kullanımı için **Yumuşak Gece** modu arasında anında geçiş yapar.
+
+---
+
+## 🧩 Neler Var? (Modüller ve Veri Kapsamı)
+
+| Modül | Kapsam | Atölyede / Eğitimde Ne Sağlar? |
+| :--- | :---: | :--- |
+| **📘 Sistemler Rehberi** | **24 Bölüm** | HV güvenlik, batarya kimyaları (NMC/LFP/LTO/Na-Ion), OBC/DCFC, eCVT, HVAC (POE/R744), UDS (ISO 14229) ve ECE-R100 |
+| **⚙️ Parça Kataloğu** | **33 Parça** | Her bileşenin yeri, çalışma prensibi, iç yapısı, normal test değerleri, arıza belirtileri ve değişim adımları |
+| **📡 Sensör Haritası** | **30 Sensör** | Tıklanabilir araç röntgen haritası, soket pin-out şeması ve DMM/DSO ölçüm prosedürü |
+| **🎮 Sanal Arıza Oyunu** | **18 Vaka** | Süre ve puan kısıtı altında Göz/DTC/PID/DMM/Megohm/DSO ile kanıt toplayarak kök neden bulma |
+| **📟 Canlı Tarama & Şema** | **14 Blok + 16 TP** | Yük altında 14 batarya bloğu & MG1/MG2 PID akışı + `TP1–TP16` düğümlerine problu sanal multimetre |
+| **🔧 Tamir & 3C Vakalar** | **24 Rehber + 16 Vaka** | Onay kutulu adım adım atölye prosedürleri ve gerçek saha *Şikayet – Neden – Düzeltme* analizleri |
+| **🚨 DTC Çözücü** | **25 Kod** | `P0AA6`, `P0A80`, `P0A2F`, `P0A3F`, `P0D58`, `U0100` gibi kodların alt kodları (INF) ve kesin çözümü |
+| **📈 DSO & eCVT Sim** | **8 Dalga + 6 Mod** | Resolver, CAN-Bus, IGBT, OCV PWM, SAE J1772 sinyalleri ve animasyonlu eCVT güç akışı |
+| **🧮 Hesaplayıcılar** | **8 Araç** | Batarya iç direnç (`ΔV/I`), HP/tork, `120F/p`, NEC `%125` EVSE, UN 3480 (`%30 SoC`), `C-Oranı`, stator mΩ |
+| **🛡️ HV & UDS Laboratuvarı** | **2 İstasyon** | 4 adımlı HV güç kesme, Fluke 1587 Megohmmetre, UDS SID terminali ve `2.0 kPa` sızdırmazlık testi |
+| **🎓 Sınav & Sözlük** | **60 Soru + 42 Terim** | ASE L3 ve ileri atölye sertifika deneme sınavı + anında açıklamalı teknik terimler sözlüğü |
+
+---
+
+## 📸 Ekran Görüntüleri
+
+> [!TIP]
+> GitHub'da bu `README.md` dosyasını **Edit** (kalem) simgesiyle açıp `Win + Shift + S` ile çektiğiniz uygulama ekran görüntülerini aşağıdaki alanlara sürükleyip bırakarak vitrini tamamlayabilirsiniz.
+
+| Aydınlık Okuma & Mimari Şema | Canlı 14 Blok Tarama & HV Devre Şeması |
+| :---: | :---: |
+| *Buraya 24 Bölüm / Parça ekran görüntüsünü sürükleyin* | *Buraya Canlı Tarama / Tıklanabilir Şema görüntüsünü sürükleyin* |
+
+| 30 Sensör Araç Haritası | Sanal Arıza Bulma Oyunu |
+| :---: | :---: |
+| *Buraya 30 Sensör Röntgen Haritası görüntüsünü sürükleyin* | *Buraya Sanal Arıza Oyunu görüntüsünü sürükleyin* |
+
+---
+
+## 🚀 Hızlı Başlangıç
+
+### 1) Kurulumsuz Çalıştırma (Windows & Web)
+- **Masaüstü:** Depodaki (veya **Releases** bölümündeki) `EV_HEV_Tamir_ve_Egitim_Merkezi.exe` dosyasına çift tıklamanız yeterlidir.
+- **Tarayıcı (Web Stüdyo):** `web_studyo/index.html` dosyasını herhangi bir modern tarayıcıda açın.
+
+### 2) Kaynak Koddan Derleme (Visual Studio Gerekmez)
+Proje, Windows içinde hazır bulunan .NET Framework C# derleyicisi (`csc.exe`) ile tek komutla derlenir. Kök dizindeki **`Derle_ve_Calistir.bat`** dosyasına çift tıklayabilir veya PowerShell'de şu komutları kullanabilirsiniz:
+
+```powershell
+"C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /target:winexe /out:"EV_HEV_Tamir_ve_Egitim_Merkezi.exe" /codepage:65001 /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll "src\*.cs"
+```
+
+Sistem bütünlük testini ve Web Stüdyo veri (`data.js`) dışa aktarımını çalıştırmak için:
+
+```powershell
+.\EV_HEV_Tamir_ve_Egitim_Merkezi.exe --self-test
+.\EV_HEV_Tamir_ve_Egitim_Merkezi.exe --export-only
+```
+
+### ⌨️ Masaüstü Klavye Kısayolları
+
+| Kısayol | İşlev |
+| :--- | :--- |
+| `F1` – `F11` | Tüm 11 modül arasında anında geçiş |
+| `Ctrl + F` | Tüm kitap, sensör, parça ve DTC kodlarında genel arama |
+| `Ctrl + +` / `Ctrl + -` | Okuma alanı yazı boyutunu büyütme / küçültme |
+
+---
+
+## 🌐 GitHub Pages ile Ücretsiz Canlı Yayın
+
+Bu deponun web arayüzünü (`web_studyo`) kendi adresinizde canlı demo olarak yayınlamak için:
+1. GitHub'da **Settings → Pages** menüsüne gidin.
+2. **Source** alanını `Deploy from a branch`, **Branch** seçimini `main` ve `/(root)` olarak kaydedin.
+3. Kısa süre içinde canlı adresiniz hazır olur:  
+   `https://<kullanici-adin>.github.io/<repo-adin>/web_studyo/`
+
+---
+
+## 📁 Proje Klasör Yapısı
+
+```text
+├── src/                                  # C# (.NET Framework 4.0) WinForms kaynak kodları
+│   ├── AppTheme.cs                       # Aydınlık/Gece tema motoru, kartlar ve okuyucu tipografisi
+│   ├── MainForm.cs                       # Sol navigasyonlu ana pencere ve genel arama
+│   ├── ChaptersData*.cs / PartsData.cs   # 24 Bölüm ve 33 Parça veri tabanları
+│   ├── SensorsDataAndPanel.cs            # 30 Sensör verisi ve tıklanabilir röntgen haritası
+│   ├── RepairsAndCasesData.cs            # 24 Tamir rehberi ve 16 3C saha vakası
+│   ├── DtcsAndExamsData.cs               # 25 DTC kodu, 60 sınav sorusu ve 42 terim sözlük
+│   ├── FaultFindingGamePanel.cs          # 18 vakalı Sanal Arıza Bulma Oyunu
+│   ├── InteractiveScanAndSchematicPanel.cs # 14 Blok Tarama & Tıklanabilir TP1-TP16 HV Şema
+│   ├── CalculatorsAndLabPanel.cs         # 8 Mühendislik hesaplayıcı + HV/UDS/Sızdırmazlık Lab
+│   ├── SimulatorsPanel.cs                # Vektörel sistem şemaları, DSO osiloskop & eCVT simülatörü
+│   └── WebStudioExporter.cs              # Masaüstü verisini web_studyo/data.js olarak dışa aktarır
+├── web_studyo/                           # Çevrimdışı HTML5 Web Stüdyo arayüzü ve veri dosyası
+├── Derle_ve_Calistir.bat                 # Tek tıkla derleme ve başlatma betiği
+└── README.md
+```
+
+---
+
+## ⚠️ Yüksek Gerilim (HV) Güvenlik ve Eğitim Uyarısı
+
+> [!WARNING]
+> Bu uygulama yalnızca **eğitim, arıza teşhis mantığı ve referans** amaçlıdır. Elektrikli ve hibrit taşıtlardaki yüksek gerilim sistemleri (`>60V DC` / `>30V AC`) ölümcül elektrik çarpması ve ark parlaması riski taşır. Gerçek araç müdahalelerinde daima üreticinin resmi servis kılavuzu, **Sınıf 0 (1000V)** sertifikalı KKD ekipmanları, **Live-Dead-Live** doğrulaması ve geçerli yetkinlik standartları esas alınmalıdır.
