@@ -65,7 +65,8 @@ Elektrikli ve hibrit taşıtların arıza tespiti klasik mekanik araçlardan tam
 - **Masaüstü:** Depodaki (veya **Releases** bölümündeki) `EV_HEV_Tamir_ve_Egitim_Merkezi.exe` dosyasına çift tıklamanız yeterlidir.
 - **Tarayıcı (Web Stüdyo):** `web_studyo/index.html` dosyasını herhangi bir modern tarayıcıda açın.
 
-### 2) Kaynak Koddan Derleme (Visual Studio Gerekmez)
+### 2) Kaynak Koddan Derleme (Visual Studio Gerekmez)<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/4f5425b1-2626-46b5-98f7-5482dc03d368" />
+
 Proje, Windows içinde hazır bulunan .NET Framework C# derleyicisi (`csc.exe`) ile tek komutla derlenir. Kök dizindeki **`Derle_ve_Calistir.bat`** dosyasına çift tıklayabilir veya PowerShell'de şu komutları kullanabilirsiniz:
 
 ```powershell
@@ -147,6 +148,14 @@ Bu deponun web arayüzünü (`web_studyo`) kendi adresinizde canlı demo olarak 
 ---
 
 ## ⚠️ Yüksek Gerilim (HV) Güvenlik ve Eğitim Uyarısı
+<img width="1828" height="1075" alt="image" src="https://github.com/user-attachments/assets/399239cf-6bba-4e31-837b-d815c21bacae" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/3cc5b25c-5953-4148-ac22-ca4ee21e9cb5" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/8a0c4309-843e-4721-a8ae-a84ccf2b28e1" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/f2e51eb7-4276-4984-9fa2-b2d92291bfa6" />
+
+
+
+
 
 > [!WARNING]
 > Bu uygulama yalnızca **eğitim, arıza teşhis mantığı ve referans** amaçlıdır. Elektrikli ve hibrit taşıtlardaki yüksek gerilim sistemleri (`>60V DC` / `>30V AC`) ölümcül elektrik çarpması ve ark parlaması riski taşır. Gerçek araç müdahalelerinde daima üreticinin resmi servis kılavuzu, **Sınıf 0 (1000V)** sertifikalı KKD ekipmanları, **Live-Dead-Live** doğrulaması ve geçerli yetkinlik standartları esas alınmalıdır.
