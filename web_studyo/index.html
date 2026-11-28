@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EV &amp; HEV Stüdyo — Eğitim, Teşhis ve Tamir Merkezi</title>
+<style>
+  :root {
+    --bg-canvas: #f4f6fa;
+    --bg-sidebar: #ffffff;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f8fafc;
+    --bg-hover: #f1f5f9;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text-primary: #182230;
+    --text-body: #2d3a4b;
+    --text-muted: #64748b;
+    --accent: #2563eb;
+    --accent-dark: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --accent-text: #1e40af;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --success: #059669;
+    --success-soft: #ecfdf5;
+    --success-text: #065f46;
+    --warning: #d97706;
+    --warning-soft: #fffbeb;
+    --warning-text: #92400e;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+    --danger-text: #991b1b;
+    --hv-orange: #ea580c;
+    --instrument-bg: #161e2e;
+    --instrument-grid: #24344d;
+    --instrument-text: #86efac;
+    --lcd-bg: #d9f99d;
+    --lcd-text: #0f172a;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+    --font-scale: 1;
+  }
+
+  [data-theme="dark"] {
+    --bg-canvas: #111827;
+    --bg-sidebar: #182030;
+    --bg-surface: #1e293b;
+    --bg-subtle: #172031;
+    --bg-hover: #28354b;
+    --border: #334155;
+    --border-strong: #475569;
+    --text-primary: #f1f5f9;
+    --text-body: #d8e0ec;
+    --text-muted: #94a3b8;
+    --accent: #60a5fa;
+    --accent-dark: #3b82f6;
+    --accent-soft: #1e3a64;
+    --accent-text: #bfdbfe;
+    --teal: #2dd4bf;
+    --teal-soft: #133c38;
+    --success: #34d399;
+    --success-soft: #14372d;
+    --success-text: #a7f3d0;
+    --warning: #fbbf24;
+    --warning-soft: #3e2e12;
+    --warning-text: #fde68a;
+    --danger: #f87171;
+    --danger-soft: #441c22;
+    --danger-text: #fecaca;
+    --hv-orange: #f97316;
+    --instrument-bg: #0d131f;
+    --instrument-grid: #1e3048;
+    --instrument-text: #86efac;
+    --lcd-bg: #d9f99d;
+    --lcd-text: #0f172a;
+    --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.28);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+
+  body {
+    background: var(--bg-canvas);
+    color: var(--text-body);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Minimal Sticky Top Bar */
+  header {
+    height: 58px;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-shrink: 0;
+    z-index: 20;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .brand-title h1 {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.2px;
+    white-space: nowrap;
+  }
+
+  .brand-title p {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .search-box {
+    width: 310px;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .search-box input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+
+  .btn-ctrl {
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 12.5px;
+    transition: background 0.15s, border-color 0.15s;
+    white-space: nowrap;
+  }
+
+  .btn-ctrl:hover {
+    background: var(--bg-hover);
+    border-color: var(--accent);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  [data-theme="dark"] .btn-primary {
+    color: #0f172a;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+  }
+
+  .btn-success {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+
+  [data-theme="dark"] .btn-success {
+    color: #0f172a;
+  }
+
+  /* 3-Column App Shell */
+  .app-shell {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  /* Left Navigation Rail */
+  nav {
+    width: 222px;
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    overflow-y: auto;
+    flex-shrink: 0;
+  }
+
+  .nav-group {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: var(--text-muted);
+    padding: 10px 10px 4px 10px;
+    text-transform: uppercase;
+  }
+
+  .nav-group:first-child {
+    padding-top: 2px;
+  }
+
+  nav button {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    color: var(--text-body);
+    border: none;
+    border-left: 3px solid transparent;
+    padding: 9px 11px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.14s, color 0.14s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  nav button:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+  }
+
+  nav button.active {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    border-left-color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Secondary Item List Sidebar */
+  .sidebar {
+    width: 305px;
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .sidebar-filter {
+    padding: 10px 12px;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-filter input {
+    width: 100%;
+    padding: 7px 11px;
+    border-radius: 7px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 12.8px;
+    outline: none;
+  }
+
+  .sidebar-filter input:focus {
+    border-color: var(--accent);
+  }
+
+  .sidebar-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+  }
+
+  .item-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-left: 3px solid transparent;
+    padding: 10px 12px;
+    margin-bottom: 7px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background 0.14s, border-color 0.14s;
+  }
+
+  .item-btn:hover {
+    background: var(--bg-hover);
+    border-color: var(--border-strong);
+  }
+
+  .item-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    border-left: 3px solid var(--accent);
+  }
+
+  .item-btn .tag {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 3px;
+    font-weight: 600;
+  }
+
+  .item-btn.active .tag {
+    color: var(--accent-text);
+  }
+
+  .item-btn .ttl {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  /* Content Reading Canvas */
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 30px;
+    background: var(--bg-canvas);
+    font-size: calc(15px * var(--font-scale));
+  }
+
+  .reader-wrap {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  .wide-wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+
+  .box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .box h2 {
+    color: var(--text-primary);
+    font-size: calc(21px * var(--font-scale));
+    font-weight: 700;
+    letter-spacing: -0.25px;
+    margin-bottom: 6px;
+    line-height: 1.35;
+  }
+
+  .box h3 {
+    color: var(--accent-text);
+    font-size: calc(15.5px * var(--font-scale));
+    font-weight: 700;
+    margin: 18px 0 9px 0;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: calc(13.5px * var(--font-scale));
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+
+  .pre {
+    white-space: pre-line;
+    line-height: 1.75;
+    font-size: calc(14.8px * var(--font-scale));
+    color: var(--text-body);
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    border: 1px solid var(--border);
+    margin-right: 6px;
+    margin-bottom: 8px;
+  }
+
+  .badge-danger {
+    background: var(--danger-soft);
+    color: var(--danger-text);
+    border-color: var(--danger);
+  }
+
+  .warn {
+    background: var(--danger-soft);
+    color: var(--danger-text);
+    border-left: 4px solid var(--danger);
+    padding: 13px 16px;
+    margin: 10px 0;
+    border-radius: 8px;
+  }
+
+  .tip {
+    background: var(--success-soft);
+    color: var(--success-text);
+    border-left: 4px solid var(--success);
+    padding: 13px 16px;
+    margin: 10px 0;
+    border-radius: 8px;
+  }
+
+  .info-callout {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    border-left: 4px solid var(--accent);
+    padding: 13px 16px;
+    margin: 10px 0;
+    border-radius: 8px;
+  }
+
+  .step {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    padding: 12px 15px;
+    border-radius: 9px;
+    margin-bottom: 9px;
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    line-height: 1.6;
+    color: var(--text-body);
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+
+  .step:hover {
+    border-color: var(--accent);
+  }
+
+  .step input {
+    margin-top: 4px;
+    transform: scale(1.2);
+    accent-color: var(--success);
+  }
+
+  .opt-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 11px 15px;
+    margin: 7px 0;
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: calc(14px * var(--font-scale));
+    font-weight: 600;
+    transition: background 0.14s, border-color 0.14s;
+  }
+
+  .opt-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .opt-btn.correct {
+    background: var(--success-soft);
+    color: var(--success-text);
+    border-color: var(--success);
+  }
+
+  .opt-btn.wrong {
+    background: var(--danger-soft);
+    color: var(--danger-text);
+    border-color: var(--danger);
+  }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+    gap: 16px;
+  }
+
+  .form-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 9px 0;
+  }
+
+  .form-row input, .form-row select {
+    width: 155px;
+    padding: 7px 10px;
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  canvas.instrument-canvas {
+    background: var(--instrument-bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    width: 100%;
+    height: 290px;
+    display: block;
+    margin-top: 12px;
+  }
+
+  canvas.map-canvas {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    width: 100%;
+    height: 245px;
+    display: block;
+    margin-top: 10px;
+    cursor: pointer;
+  }
+
+  .pid-screen {
+    font-family: Consolas, monospace;
+    background: var(--instrument-bg);
+    color: var(--instrument-text);
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    line-height: 1.65;
+    font-size: 13.5px;
+    white-space: pre-line;
+  }
+
+  .lcd-screen {
+    font-family: Consolas, monospace;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    margin-top: 12px;
+    background: var(--lcd-bg);
+    color: var(--lcd-text);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 14px;
+  }
+
+  .tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+  }
+
+  .tool-btn {
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    padding: 11px 13px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.14s, border-color 0.14s;
+  }
+
+  .tool-btn:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+
+  .tool-btn.used {
+    border-color: var(--success);
+    background: var(--success-soft);
+  }
+
+  .tool-btn b {
+    display: block;
+    font-size: 13px;
+    color: var(--text-primary);
+    margin-bottom: 3px;
+  }
+
+  .tool-btn small {
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 11.5px;
+  }
+
+  .score-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    padding: 11px 15px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .score-pill {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+  }
+
+  @media (max-width: 1080px) {
+    nav { width: 185px; }
+    .sidebar { width: 255px; }
+    .search-box { width: 210px; }
+    .content { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-mark">⚡</div>
+    <div class="brand-title">
+      <h1>EV &amp; HEV Stüdyo</h1>
+      <p>24 Bölüm • 33 Parça • 30 Sensör • 18 Vaka • Canlı Şema • 60 Soru</p>
+    </div>
+  </div>
+  <div class="header-controls">
+    <div class="search-box">
+      <input type="text" id="globalSearch" placeholder="🔍 Kitap, sensör, parça veya DTC ara (P0AA6, Resolver)..." oninput="onSearch(this.value)">
+    </div>
+    <button class="btn-ctrl" onclick="changeZoom(-0.1)" title="Yazıyı Küçült">A-</button>
+    <button class="btn-ctrl" onclick="changeZoom(0.1)" title="Yazıyı Büyüt">A+</button>
+    <button class="btn-ctrl" id="themeBtn" onclick="toggleTheme()" title="Aydınlık / Gece Teması">🌙 Gece</button>
+  </div>
+</header>
+
+<div class="app-shell">
+  <nav id="mainNav">
+    <div class="nav-group">Öğrenim</div>
+    <button class="active" onclick="switchTab(0)">📘 24 Bölüm Sistemler</button>
+    <button onclick="switchTab(1)">⚙️ Parça Kataloğu</button>
+    <button onclick="switchTab(8)">📡 30 Sensör Haritası</button>
+
+    <div class="nav-group">Atölye &amp; Tamir</div>
+    <button onclick="switchTab(2)">🔧 Adım Adım Tamir</button>
+    <button onclick="switchTab(3)">📋 Saha Vakaları (3C)</button>
+    <button onclick="switchTab(5)">🚨 DTC Arıza Kodları</button>
+    <button onclick="switchTab(4)">🎮 Sanal Arıza Oyunu</button>
+
+    <div class="nav-group">Laboratuvar</div>
+    <button onclick="switchTab(6)">📈 Canlı Veri &amp; Şema</button>
+
+    <div class="nav-group">Değerlendirme</div>
+    <button onclick="switchTab(7)">🎓 60 Soru &amp; Sözlük</button>
+  </nav>
+
+  <div class="sidebar">
+    <div class="sidebar-filter">
+      <input type="text" id="sideFilter" placeholder="⚡ Listede hızlı filtrele..." oninput="renderSidebar()">
+    </div>
+    <div class="sidebar-list" id="sidebar"></div>
+  </div>
+
+  <div class="content" id="content"></div>
+</div>
+
+<script src="data.js"></script>
+<script>
+let currentTab = 0;
+let dsoAnimId = null;
+let dsoPhase = 0;
+let fontScale = 1.0;
+let currentSensorIdx = 0;
+
+let currentScenarioIdx = 0;
+let casePoints = 100;
+let caseMinutes = 0;
+let totalScore = 0;
+let solvedScenarioIds = {};
+let usedTests = {};
+let evidenceLog = [];
+let caseFinished = false;
+
+const TAB_BUTTON_ORDER = [0, 1, 8, 2, 3, 5, 4, 6, 7];
+
+function applySavedTheme() {
+  let saved = 'light';
+  try { saved = localStorage.getItem('evhev_theme') || 'light'; } catch (e) {}
+  document.documentElement.dataset.theme = saved;
+  const btn = document.getElementById('themeBtn');
+  if (btn) btn.textContent = (saved === 'dark') ? '☀️ Gündüz' : '🌙 Gece';
+}
+
+function toggleTheme() {
+  const next = (document.documentElement.dataset.theme === 'dark') ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('evhev_theme', next); } catch (e) {}
+  const btn = document.getElementById('themeBtn');
+  if (btn) btn.textContent = (next === 'dark') ? '☀️ Gündüz' : '🌙 Gece';
+  if (currentTab === 8 && document.getElementById('sensorMapCanvas')) {
+    drawWebVehicleSensorMap(currentSensorIdx);
+  }
+}
+
+function changeZoom(delta) {
+  fontScale = Math.max(0.85, Math.min(1.45, fontScale + delta));
+  document.documentElement.style.setProperty('--font-scale', fontScale);
+}
+
+function switchTab(idx) {
+  currentTab = idx;
+  if (dsoAnimId) { cancelAnimationFrame(dsoAnimId); dsoAnimId = null; }
+  document.getElementById('sideFilter').value = '';
+  const btns = document.querySelectorAll('#mainNav button');
+  btns.forEach((b, pos) => b.classList.toggle('active', TAB_BUTTON_ORDER[pos] === idx));
+  renderSidebar();
+}
+
+function renderSidebar() {
+  const sb = document.getElementById('sidebar');
+  const q = (document.getElementById('sideFilter')?.value || '').trim().toLowerCase();
+  sb.innerHTML = '';
+  const db = window.EV_DB;
+
+  if (currentTab === 0) {
+    let first = -1;
+    db.chapters.forEach((c, i) => {
+      if (!q || (c.title + ' ' + c.category + ' ' + c.subtitle).toLowerCase().includes(q)) {
+        if (first === -1) first = i;
+        sb.innerHTML += `<button class="item-btn ${i===first?'active':''}" onclick="showChapter(${i},this)"><span class="tag">${c.category}</span><span class="ttl">${c.title}</span></button>`;
+      }
+    });
+    if (first !== -1) showChapter(first);
+  } else if (currentTab === 1) {
+    let first = -1;
+    db.parts.forEach((p, i) => {
+      if (!q || (p.name + ' ' + p.cat + ' ' + p.eng).toLowerCase().includes(q)) {
+        if (first === -1) first = i;
+        sb.innerHTML += `<button class="item-btn ${i===first?'active':''}" onclick="showPart(${i},this)"><span class="tag">${p.cat} • Bölüm ${p.ch}</span><span class="ttl">${p.name}</span></button>`;
+      }
+    });
+    if (first !== -1) showPart(first);
+  } else if (currentTab === 2) {
+    let first = -1;
+    db.repairs.forEach((r, i) => {
+      if (!q || (r.title + ' ' + r.cat + ' ' + r.symptoms).toLowerCase().includes(q)) {
+        if (first === -1) first = i;
+        sb.innerHTML += `<button class="item-btn ${i===first?'active':''}" onclick="showRepair(${i},this)"><span class="tag">${r.cat}</span><span class="ttl">${r.title}</span></button>`;
+      }
+    });
+    if (first !== -1) showRepair(first);
+  } else if (currentTab === 3) {
+    let first = -1;
+    db.cases.forEach((c, i) => {
+      if (!q || (c.title + ' ' + c.vehicle + ' ' + c.complaint).toLowerCase().includes(q)) {
+        if (first === -1) first = i;
+        sb.innerHTML += `<button class="item-btn ${i===first?'active':''}" onclick="showCase(${i},this)"><span class="tag">${c.vehicle}</span><span class="ttl">${c.title}</span></button>`;
+      }
+    });
+    if (first !== -1) showCase(first);
+  } else if (currentTab === 4) {
+    sb.innerHTML = `<button class="item-btn" style="background:var(--success-soft);border-color:var(--success);margin-bottom:12px;" onclick="pickRandomScenario()"><span class="tag" style="color:var(--success-text);">ATÖLYE SİMÜLATÖRÜ</span><span class="ttl" style="color:var(--success-text);">🎲 Rastgele Arıza Getir</span></button>`;
+    (db.scenarios || []).forEach((sc, i) => {
+      if (!q || (sc.title + ' ' + sc.vehicle + ' ' + sc.diff).toLowerCase().includes(q)) {
+        const solvedMark = solvedScenarioIds[sc.id] ? '✅ ' : '🔧 ';
+        sb.innerHTML += `<button class="item-btn ${i===currentScenarioIdx?'active':''}" onclick="startScenario(${i},this)"><span class="tag">${sc.id} • ${sc.diff}</span><span class="ttl">${solvedMark}${sc.title}</span></button>`;
+      }
+    });
+    startScenario(currentScenarioIdx);
+  } else if (currentTab === 5) {
+    let first = -1;
+    db.dtcs.forEach((d, i) => {
+      if (!q || (d.code + ' ' + d.title + ' ' + d.sys).toLowerCase().includes(q)) {
+        if (first === -1) first = i;
+        sb.innerHTML += `<button class="item-btn ${i===first?'active':''}" onclick="showDtc(${i},this)"><span class="tag">${d.sys}</span><span class="ttl">${d.code} — ${d.title}</span></button>`;
+      }
+    });
+    if (first !== -1) showDtc(first);
+  } else if (currentTab === 6) {
+    sb.innerHTML = `<button class="item-btn active" onclick="showLiveScanLab(this)"><span class="tag">CANLI VERİ AKIŞI</span><span class="ttl">📟 1. Tarama Cihazı (14 Blok &amp; PID)</span></button>
+                    <button class="item-btn" onclick="showClickableSchematicLab(this)"><span class="tag">MULTİMETRE PROB LAB</span><span class="ttl">🔌 2. Tıklanabilir HV Devre Şeması</span></button>
+                    <button class="item-btn" onclick="showSimulators(this)"><span class="tag">SİNYAL &amp; HESAPLAMA</span><span class="ttl">📈 3. DSO Osiloskop &amp; Hesaplayıcılar</span></button>`;
+    showLiveScanLab();
+  } else if (currentTab === 7) {
+    const qLen = (db.questions || []).length;
+    sb.innerHTML = `<button class="item-btn active" onclick="showExam(this)"><span class="tag">Sertifika Simülatörü</span><span class="ttl">🎓 ${qLen} Soruluk ASE L3 &amp; 2025 Sınavı</span></button>
+                    <button class="item-btn" onclick="showGlossary(this)"><span class="tag">Referans</span><span class="ttl">📖 Teknik Terimler Sözlüğü</span></button>`;
+    showExam();
+  } else if (currentTab === 8) {
+    let first = -1;
+    (db.sensors || []).forEach((sn, i) => {
+      if (!q || (sn.id + ' ' + sn.name + ' ' + sn.eng + ' ' + sn.cat + ' ' + sn.zone + ' ' + sn.loc + ' ' + (sn.dtcs || []).join(' ')).toLowerCase().includes(q)) {
+        if (first === -1) first = i;
+        sb.innerHTML += `<button class="item-btn ${i===first?'active':''}" onclick="showSensor(${i},this)"><span class="tag">${sn.id} • ${sn.zone}</span><span class="ttl">📡 ${sn.name}</span></button>`;
+      }
+    });
+    if (first !== -1) showSensor(first);
+  }
+}
+
+function activateBtn(btn) {
+  if (!btn) return;
+  document.querySelectorAll('.sidebar .item-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ================= SANAL ARIZA BULMA OYUNU =================
+function pickRandomScenario() {
+  const list = window.EV_DB.scenarios || [];
+  if (!list.length) return;
+  const idx = Math.floor(Math.random() * list.length);
+  currentScenarioIdx = idx;
+  renderSidebar();
+}
+
+function startScenario(idx, btn) {
+  activateBtn(btn);
+  const list = window.EV_DB.scenarios || [];
+  if (!list.length) return;
+  currentScenarioIdx = idx;
+  casePoints = 100;
+  caseMinutes = 0;
+  usedTests = {};
+  evidenceLog = [];
+  caseFinished = false;
+  renderGameScreen('Henüz test yapılmadı. Yukarıdaki 8 teşhis aracından birine tıklayarak arıza tespitine başlayın.');
+}
+
+function runGameTest(testKey, title, costPts, costMin) {
+  const sc = window.EV_DB.scenarios[currentScenarioIdx];
+  if (!sc) return;
+  const map = {
+    visual: sc.visual,
+    dtc: sc.dtc,
+    pid: sc.pid,
+    dmm: sc.dmm,
+    meg: sc.meg,
+    dso: sc.dso,
+    mech: sc.mech,
+    hint: sc.hint
+  };
+  const output = map[testKey] || '';
+  if (!usedTests[testKey] && !caseFinished) {
+    usedTests[testKey] = true;
+    casePoints = Math.max(10, casePoints - costPts);
+    caseMinutes += costMin;
+    evidenceLog.push({ title: `${title} (-${costPts} Puan, +${costMin} dk)`, text: output });
+  }
+  renderGameScreen(`🔬 [${title.toUpperCase()}]\n${output}`);
+}
+
+function submitGameRepair(opt) {
+  const sc = window.EV_DB.scenarios[currentScenarioIdx];
+  if (!sc) return;
+  const isCorrect = (opt === sc.ans);
+  let decisionBanner = '';
+  if (isCorrect) {
+    if (!caseFinished) {
+      caseFinished = true;
+      totalScore += casePoints;
+      solvedScenarioIds[sc.id] = true;
+    }
+    decisionBanner = `<div class="tip pre"><b>🎉 TEBRİKLER! DOĞRU KÖK NEDEN VE ONARIM SEÇİMİ (${opt} Şıkkı)</b>\nKazanılan Vaka Puanı: <b>+${casePoints} Puan</b> | Harcanan Atölye Süresi: <b>${caseMinutes} Dakika</b>\n\n<b>📘 3C KÖK NEDEN VE TEKNİK ANALİZ:</b>\n${sc.exp}</div>`;
+  } else {
+    if (!caseFinished) {
+      casePoints = Math.max(5, casePoints - 25);
+      caseMinutes += 30;
+    }
+    decisionBanner = `<div class="warn pre"><b>❌ YANLIŞ ONARIM SEÇİMİ (${opt} Şıkkı)!</b>\nEzbere parça değişimi yaptınız! Müşteri aracı aynı arızayla geri döndü (<b>-25 Puan Cezası, +30 dk Kayıp Zaman</b>).\nLütfen yukarıdaki test cihazlarıyla kanıt toplayıp doğru şıkkı tekrar seçin!</div>`;
+  }
+  renderGameScreen(null, decisionBanner);
+}
+
+function renderGameScreen(lastReadout, decisionBannerHtml) {
+  const sc = window.EV_DB.scenarios[currentScenarioIdx];
+  if (!sc) return;
+  const solvedCount = Object.keys(solvedScenarioIds).length;
+  const rank = solvedCount >= 10 ? '🏅 ASE L3 Master Teknisyen' : (solvedCount >= 5 ? '🔧 Kıdemli HV Uzmanı' : (solvedCount >= 2 ? '⚡ EV Teknisyeni' : '🧰 Çırak Teknisyen'));
+
+  const tools = [
+    { key: 'visual', name: '👁️ 1. Gözle ve Fiziksel Kontrol', cost: '-5 Puan | 5 dk', p: 5, m: 5 },
+    { key: 'dtc',    name: '📟 2. OBD-II / OEM DTC & Alt Kod', cost: '-5 Puan | 5 dk', p: 5, m: 5 },
+    { key: 'pid',    name: '📊 3. Canlı Veri (Live PID) Analizi', cost: '-10 Puan | 10 dk', p: 10, m: 10 },
+    { key: 'dmm',    name: '⚡ 4. CAT III Multimetre (DMM)', cost: '-10 Puan | 10 dk', p: 10, m: 10 },
+    { key: 'meg',    name: '🛡️ 5. Megohmmetre (500V/1000V)', cost: '-15 Puan | 15 dk', p: 15, m: 15 },
+    { key: 'dso',    name: '📈 6. Osiloskop (DSO Dalga Formu)', cost: '-15 Puan | 15 dk', p: 15, m: 15 },
+    { key: 'mech',   name: '🔧 7. Mekanik / Hidrolik / Vakum', cost: '-10 Puan | 15 dk', p: 10, m: 15 },
+    { key: 'hint',   name: '💡 8. Usta Teknisyen İpucu Al', cost: '-20 Puan | 5 dk', p: 20, m: 5 }
+  ];
+
+  const toolsHtml = tools.map(t => `
+    <button class="tool-btn ${usedTests[t.key] ? 'used' : ''}" onclick="runGameTest('${t.key}','${t.name}',${t.p},${t.m})">
+      <b>${usedTests[t.key] ? '✅ ' : ''}${t.name}</b>
+      <small>${t.cost}</small>
+    </button>
+  `).join('');
+
+  const logHtml = evidenceLog.length
+    ? evidenceLog.map((item, idx) => `<div class="step" style="flex-direction:column;"><b>${idx+1}. ${item.title}</b><div class="pre">${item.text}</div></div>`).join('')
+    : `<div class="pre" style="color:var(--text-muted);">Henüz kanıt toplanmadı. Yukarıdaki test butonlarına tıkladıkça bulgularınız buraya kaydedilir.</div>`;
+
+  document.getElementById('content').innerHTML = `<div class="wide-wrap">
+    <div class="score-bar">
+      <span class="score-pill" style="background:var(--success-soft);color:var(--success-text);">🎯 Vaka Puanı: ${casePoints} / 100</span>
+      <span class="score-pill" style="background:var(--accent-soft);color:var(--accent-text);">⏱️ Süre: ${caseMinutes} dk</span>
+      <span class="score-pill" style="background:var(--warning-soft);color:var(--warning-text);">🏆 Toplam: ${totalScore} Puan (${solvedCount}/${window.EV_DB.scenarios.length})</span>
+      <span class="score-pill">${rank}</span>
+      <button class="btn-ctrl btn-success" style="margin-left:auto;" onclick="pickRandomScenario()">🎲 Rastgele Yeni Arıza</button>
+    </div>
+
+    <div class="box">
+      <h2>🎮 ${sc.id}: ${sc.title}</h2>
+      <div class="subtitle"><span class="badge">🚗 ${sc.vehicle}</span> <span class="badge">⚡ Zorluk: ${sc.diff}</span></div>
+      <h3>📋 Müşteri Şikayeti ve İş Emri (Customer Complaint)</h3>
+      <div class="warn pre">${sc.complaint}</div>
+
+      <h3>🧰 1. Adım: Teşhis Aracı Seçin (Her Test Puan ve Zaman Harcar)</h3>
+      <div class="tool-grid">${toolsHtml}</div>
+
+      ${lastReadout ? `<h3>🔬 Son Ölçüm Cihazı Ekranı</h3><div class="pid-screen">${lastReadout}</div>` : ''}
+    </div>
+
+    ${decisionBannerHtml || ''}
+
+    <div class="box">
+      <h3>🛠️ 2. Adım: Kök Nedeni ve Onarım Kararını Seçin (3C Correction)</h3>
+      <button class="opt-btn" onclick="submitGameRepair('A')">${sc.optA}</button>
+      <button class="opt-btn" onclick="submitGameRepair('B')">${sc.optB}</button>
+      <button class="opt-btn" onclick="submitGameRepair('C')">${sc.optC}</button>
+      <button class="opt-btn" onclick="submitGameRepair('D')">${sc.optD}</button>
+    </div>
+
+    <div class="box">
+      <h3>📋 3. Toplanan Atölye Kanıtları (${evidenceLog.length} Test)</h3>
+      ${logHtml}
+    </div>
+  </div>`;
+}
+
+function showChapter(i, btn) {
+  activateBtn(btn);
+  const c = window.EV_DB.chapters[i];
+  let html = `<div class="reader-wrap"><div class="box"><h2>${c.title}</h2><p class="subtitle">${c.subtitle} • ${c.category}</p>
+    <h3>🎯 Sistemin Genel Amacı ve Özeti</h3><div class="pre">${c.overview}</div>
+    <h3>⚙️ Sistem Nasıl İşler?</h3><div class="pre">${c.howItWorks}</div></div>`;
+  c.sections.forEach(s => {
+    html += `<div class="box"><h3>📌 ${s.title}</h3><span class="badge">📐 ${s.specs}</span><div class="pre" style="margin-top:8px;">${s.content}</div>`;
+    s.points.forEach(pt => html += `<div class="tip">✔ ${pt}</div>`);
+    html += `</div>`;
+  });
+  c.warnings.forEach(w => html += `<div class="warn">🚨 <b>KRİTİK GÜVENLİK VE TEKNİSYEN UYARISI:</b> ${w}</div>`);
+  html += `</div>`;
+  document.getElementById('content').innerHTML = html;
+}
+
+function showPart(i, btn) {
+  activateBtn(btn);
+  const p = window.EV_DB.parts[i];
+  document.getElementById('content').innerHTML = `<div class="reader-wrap"><div class="box">
+    <h2>⚙️ ${p.name}</h2><p class="subtitle">${p.eng} • ${p.cat} (Bölüm ${p.ch})</p>
+    <span class="badge">📍 Konumu: ${p.loc}</span>
+    <span class="badge badge-danger">🚨 DTC: ${p.dtcs.join(', ')}</span>
+    <h3>1. Bu Parça Ne İşe Yarar?</h3><div class="pre">${p.what}</div>
+    <h3>2. Nasıl Çalışır?</h3><div class="pre">${p.how}</div>
+    <h3>3. İç Yapısı ve Alt Bileşenleri</h3><div class="pre">${p.structure}</div>
+    <h3>4. Normal Ölçüm ve Test Değerleri</h3><div class="tip pre">${p.values}</div>
+    <h3>5. Arıza Belirtileri ve Semptomlar</h3><div class="warn pre">${p.symptoms}</div>
+    <h3>6. Nasıl Test Edilir?</h3><div class="pre">${p.test}</div>
+    <h3>7. Nasıl Onarılır veya Değiştirilir?</h3><div class="pre">${p.repair}</div>
+  </div></div>`;
+}
+
+function showRepair(i, btn) {
+  activateBtn(btn);
+  const r = window.EV_DB.repairs[i];
+  let stepsHtml = r.steps.map(s => `<label class="step"><input type="checkbox"><span>${s}</span></label>`).join('');
+  document.getElementById('content').innerHTML = `<div class="reader-wrap"><div class="box">
+    <h2>🔧 ${r.title}</h2>
+    <div class="warn"><b>⚠️ Risk ve Güvenlik Seviyesi:</b> ${r.risk}</div>
+    <h3>🧰 Gerekli KKD (PPE) ve Özel Test Cihazları</h3><div class="pre">${r.tools}</div>
+    <h3>🔍 Arıza Belirtileri ve Kök Nedenler</h3><div class="pre"><b>Belirtiler:</b> ${r.symptoms}\n<b>Kök Nedenler:</b> ${r.causes}</div>
+    <h3>🛠️ Adım Adım Uygulamalı Tamir Prosedürü</h3>${stepsHtml}
+    <h3>✅ Onarım Doğrulama ve Kalibrasyon</h3><div class="tip pre">${r.verify}</div>
+    <h3>💡 Usta Teknisyen İpucu</h3><div class="info-callout pre">${r.tips}</div>
+  </div></div>`;
+}
+
+function showCase(i, btn) {
+  activateBtn(btn);
+  const c = window.EV_DB.cases[i];
+  document.getElementById('content').innerHTML = `<div class="reader-wrap"><div class="box">
+    <h2>📋 ${c.title}</h2><span class="badge">🚗 Araç: ${c.vehicle}</span>
+    <h3>1. ŞİKAYET (Complaint - Müşteri Beyanı)</h3><div class="warn pre">${c.complaint}</div>
+    <h3>2. KÖK NEDEN (Cause - Teknisyen Teşhisi)</h3><div class="pre">${c.cause}</div>
+    <h3>3. DÜZELTME / ONARIM (Correction)</h3><div class="tip pre">${c.correction}</div>
+    <h3>📌 Çıkarılan Teknik Ders</h3><div class="info-callout pre">${c.lesson}</div>
+  </div></div>`;
+}
+
+function showDtc(i, btn) {
+  activateBtn(btn);
+  const d = window.EV_DB.dtcs[i];
+  document.getElementById('content').innerHTML = `<div class="reader-wrap"><div class="box">
+    <h2>🚨 DTC ${d.code} — ${d.title}</h2><span class="badge">Sistem: ${d.sys}</span>
+    <div class="info-callout pre"><b>Alt Kodlar (INF / Sub-codes):</b> ${d.sub}</div>
+    <h3>📖 Arıza Kodunun Teknik Açıklaması</h3><div class="pre">${d.desc}</div>
+    <h3>⚠️ Araçtaki Belirtiler ve Fail-Safe Modu</h3><div class="warn pre">${d.symp}</div>
+    <h3>🔍 Olası Kök Nedenler</h3>${d.causes.map(c => `<div class="step">• ${c}</div>`).join('')}
+    <h3>🛠️ Adım Adım Teşhis Prosedürü</h3>${d.steps.map(s => `<div class="step">✔ ${s}</div>`).join('')}
+    <h3>✅ Kesin Çözüm ve Onarım</h3><div class="tip pre">${d.fix}</div>
+  </div></div>`;
+}
+
+function showLiveScanLab(btn) {
+  if (btn) activateBtn(btn);
+  if (dsoAnimId) { cancelAnimationFrame(dsoAnimId); dsoAnimId = null; }
+  document.getElementById('content').innerHTML = `<div class="wide-wrap">
+    <div class="box">
+      <h2>📟 Canlı Tarama Cihazı (PID Stream &amp; 14 Batarya Bloğu)</h2>
+      <p class="subtitle">Sürüş yükü modlarını değiştirerek 14 batarya bloğunun voltajlarını, iç dirençlerini (mΩ), MG1/MG2 devir/torkunu ve invertör sıcaklığını canlı izleyin.</p>
+      <div class="form-row" style="flex-wrap:wrap;gap:10px;">
+        <span><b>Arıza Senaryosu:</b></span>
+        <select id="webScanFault" style="width:420px;" onchange="initWebScanState()">
+          <option value="0">Senaryo 1: Sağlam Araç (Tüm 14 Blok ve PID Normal)</option>
+          <option value="1" selected>Senaryo 2: Bozuk Blok #9 (68 mΩ -> Tam Gazda Çöküyor! P0A80)</option>
+          <option value="2">Senaryo 3: Bozuk Blok #4 (Hücre Kısa Devresi -> 12.6V! P0A7F)</option>
+          <option value="3">Senaryo 4: Blok #1 Aşırı Gerilim (Rejen/Şarjda 18.4V! P3302)</option>
+          <option value="4">Senaryo 5: İnvertör Su Pompası Durmuş (0 L/dk -> 118°C! P0A93)</option>
+          <option value="5">Senaryo 6: MG2 Stator Kısa Devresi (MG2 148°C! P0A2F)</option>
+          <option value="6">Senaryo 7: Benzinli Motor Ateşleme Yok (ICE Tork Negatif! P3190)</option>
+        </select>
+        <span><b>Sürüş Yükü:</b></span>
+        <select id="webDriveLoad" style="width:250px;">
+          <option value="0">🟢 1. Rölanti / Park (0 A)</option>
+          <option value="1" selected>🚀 2. Tam Gaz İvmelenme (+165 A)</option>
+          <option value="2">🔋 3. Rejeneratif Frenleme (-110 A)</option>
+          <option value="3">🛣️ 4. Sabit Seyir 60 km/s (+38 A)</option>
+        </select>
+      </div>
+      <canvas id="scanBlocksCanvas" class="instrument-canvas" width="920" height="290"></canvas>
+    </div>
+    <div class="calc-grid">
+      <div class="box">
+        <h3>📊 Canlı PID Veri Akışı</h3>
+        <div id="webLivePidTable" class="pid-screen"></div>
+      </div>
+      <div class="box">
+        <h3>🕵️‍♂️ Bozuk Bloğu veya Anormal Değeri Doğrula</h3>
+        <select id="webScanPick" style="width:100%;padding:9px 11px;background:var(--bg-subtle);color:var(--text-primary);border:1px solid var(--border-strong);border-radius:8px;margin-bottom:10px;font-weight:600;">
+          <option value="0">0. Sistemde Arıza Yok (Tüm Değerler Normal)</option>
+          <option value="3" selected>1. HV Batarya Blok #9 Zayıf (68 mΩ -> Yükte Çöküyor — P0A80)</option>
+          <option value="2">2. HV Batarya Blok #4 Hücre Kısa Devresi (~12.6V — P0A7F)</option>
+          <option value="1">3. HV Batarya Blok #1 Aşırı Gerilim (>18.0V — P3302)</option>
+          <option value="4">4. İnvertör Soğutma Pompası Durmuş (0 L/dk, IGBT >110°C — P0A93)</option>
+          <option value="5">5. MG2 Stator Sargı Kısa Devresi (MG2 >140°C — P0A2F)</option>
+          <option value="6">6. Benzinli Motor (ICE) Ateşleme Yapmıyor (Negatif Tork — P3190)</option>
+        </select>
+        <button class="btn-ctrl btn-success" style="width:100%;padding:10px;" onclick="verifyWebScanPick()">✅ Seçilen Teşhisi Doğrula</button>
+        <div id="webScanResult" class="info-callout pre" style="margin-top:12px;">Grafikteki çubukları ve canlı PID tablosunu inceleyip doğrulayın.</div>
+      </div>
+    </div></div>`;
+  startWebScanLoop();
+}
+
+let webInvT = 48, webMg2T = 58;
+function initWebScanState() { webInvT = 48; webMg2T = 58; }
+
+function verifyWebScanPick() {
+  const f = parseInt(document.getElementById('webScanFault')?.value || '1');
+  const p = parseInt(document.getElementById('webScanPick')?.value || '0');
+  const map = {0:0, 1:3, 2:2, 3:1, 4:4, 5:5, 6:6};
+  const el = document.getElementById('webScanResult');
+  if (p === map[f]) {
+    el.className = 'tip pre';
+    el.innerText = '🏆 TAM İSABET! Canlı akan 14 blok voltajı ve PID verilerinden kök nedeni doğru tespit ettiniz!';
+  } else {
+    el.className = 'warn pre';
+    el.innerText = '❌ YANLIŞ TEŞHİS! Sürüş yükünü Tam Gaz (+165A) ve Rejen (-110A) moduna alıp Delta V (>0.30V) farkına, pompa debisine ve sıcaklıklara tekrar bakın!';
+  }
+}
+
+function startWebScanLoop() {
+  const cvs = document.getElementById('scanBlocksCanvas');
+  if (!cvs) return;
+  const ctx = cvs.getContext('2d');
+  let tick = 0;
+  function step() {
+    if (!document.getElementById('scanBlocksCanvas')) return;
+    tick++;
+    const fault = parseInt(document.getElementById('webScanFault')?.value || '1');
+    const load = parseInt(document.getElementById('webDriveLoad')?.value || '1');
+    const jit = (Math.sin(tick * 0.15) * 0.03);
+    const curr = load === 0 ? 1.8 : (load === 1 ? 165.0 : (load === 2 ? -110.0 : 38.0));
+    const mg1Rpm = fault === 6 ? 1050 : (load === 1 ? 3850 : (load === 2 ? -1200 : (load === 3 ? 1850 : 0)));
+    const mg2Rpm = load === 1 ? 3400 : (load === 2 ? 2100 : (load === 3 ? 2250 : 0));
+    const mg2Trq = load === 1 ? 235 : (load === 2 ? -165 : (load === 3 ? 68 : 0));
+    const iceTrq = fault === 6 ? -26 : (load === 1 ? 132 : (load === 3 ? 84 : 0));
+    const flow = fault === 4 ? 0.0 : (load === 1 ? 16.4 : 12.4);
+    webInvT = fault === 4 ? Math.min(120, webInvT + 0.25) : (load === 1 ? 58 : 46);
+    webMg2T = fault === 5 ? Math.min(150, webMg2T + 0.3) : (load === 1 ? 74 : 56);
+
+    const w = cvs.width, h = cvs.height;
+    ctx.fillStyle = '#161e2e'; ctx.fillRect(0, 0, w, h);
+    let maxV = -999, minV = 999, sumV = 0;
+    const volts = [], res = [];
+    for (let i = 0; i < 14; i++) {
+      let r = 22 + (i % 3);
+      if (fault === 1 && i === 8) r = 68;
+      if (fault === 2 && i === 3) r = 48;
+      if (fault === 3 && i === 0) r = 55;
+      res.push(r);
+      let v = 15.80 - (curr * (r / 1000) * 0.14) + jit;
+      if (fault === 1 && i === 8) v = load === 1 ? 13.15 + jit : (load === 2 ? 17.65 + jit : 15.65);
+      if (fault === 2 && i === 3) v = 12.65 + jit;
+      if (fault === 3 && i === 0) v = load === 2 ? 18.42 + jit : 17.85 + jit;
+      volts.push(v); sumV += v;
+      if (v > maxV) maxV = v; if (v < minV) minV = v;
+    }
+    const deltaV = maxV - minV;
+    ctx.fillStyle = deltaV > 0.30 ? '#f87171' : '#34d399';
+    ctx.font = 'bold 13px Consolas';
+    ctx.fillText(`Toplam: ${sumV.toFixed(1)}V | Akım: ${curr.toFixed(1)}A | Maks: ${maxV.toFixed(2)}V | Min: ${minV.toFixed(2)}V | ΔV: ${deltaV.toFixed(2)}V ${deltaV>0.30?'[ARIZA >0.30V!]':'[NORMAL ≤0.30V]'}`, 16, 22);
+
+    const slotW = (w - 32) / 14;
+    for (let i = 0; i < 14; i++) {
+      const x = 18 + i * slotW;
+      const norm = Math.max(0.08, Math.min(1, (volts[i] - 11) / 8));
+      const bh = norm * (h - 75);
+      const y = h - 38 - bh;
+      const bad = Math.abs(volts[i] - sumV/14) > 0.30 || res[i] > 40;
+      ctx.fillStyle = bad ? '#ef4444' : '#22c55e';
+      ctx.fillRect(x, y, slotW - 12, bh);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Consolas';
+      ctx.fillText(volts[i].toFixed(2)+'V', x - 2, y - 5);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillText(`B${i+1}`, x + 8, h - 22);
+      ctx.fillStyle = res[i] > 40 ? '#fde047' : '#94a3b8';
+      ctx.fillText(`${res[i]}mΩ`, x + 2, h - 8);
+    }
+
+    const tbl = document.getElementById('webLivePidTable');
+    if (tbl) {
+      tbl.innerText =
+        `[01] HV Batarya Gerilimi & Akımı : ${sumV.toFixed(1)} V DC  |  ${curr.toFixed(1)} A\n` +
+        `[02] Bloklar Arası Fark (Delta V): ${deltaV.toFixed(2)} V  ${deltaV>0.30?'🚨 [>0.30V P0A80!]':'✅'}\n` +
+        `[03] MG1 Jeneratör Devir / Tork  : ${mg1Rpm} RPM\n` +
+        `[04] MG2 Çekiş Motoru RPM / Tork : ${mg2Rpm} RPM  |  ${mg2Trq} Nm\n` +
+        `[05] Benzinli Motor (ICE) Torku  : ${iceTrq} Nm  ${fault===6?'🚨 [ATEŞLEME YOK P3190!]':'✅'}\n` +
+        `[06] İnvertör IGBT Sıcaklığı     : ${webInvT.toFixed(1)} °C  ${webInvT>95?'🚨 [AŞIRI ISINMA P0A93!]':'✅'}\n` +
+        `[07] MG2 Stator Sıcaklığı        : ${webMg2T.toFixed(1)} °C  ${webMg2T>120?'🚨 [AŞIRI ISINMA P0A2F!]':'✅'}\n` +
+        `[08] Soğutma Pompası Akış Debisi : ${flow.toFixed(1)} L/dk  ${flow<1?'🚨 [POMPA DURMUŞ!]':'✅'}`;
+    }
+    dsoAnimId = requestAnimationFrame(step);
+  }
+  step();
+}
+
+function showClickableSchematicLab(btn) {
+  if (btn) activateBtn(btn);
+  if (dsoAnimId) { cancelAnimationFrame(dsoAnimId); dsoAnimId = null; }
+  document.getElementById('content').innerHTML = `<div class="reader-wrap">
+    <div class="box">
+      <h2>🔌 Tıklanabilir Yüksek Gerilim Devre Şeması &amp; Sanal Multimetre</h2>
+      <p class="subtitle">Test noktalarını (TP1..TP10) seçerek Kırmızı (+) ve Siyah (-) probları yerleştirin; açık devre, kısa devre ve izolasyon kaçağını bulun.</p>
+      <div class="form-row" style="flex-wrap:wrap;gap:10px;">
+        <span><b>Devre Senaryosu:</b></span>
+        <select id="webSchScn" style="width:410px;" onchange="updateWebSchematic()">
+          <option value="0">1. Sağlam Devre (Tüm Ölçümler Normal)</option>
+          <option value="1">2. HV Klima Kompresörü Şasi Kaçağı (TP7 ↔ TP10 = 0.04 MΩ! P0AA6)</option>
+          <option value="2">3. SMR3 Ön-Şarj Direnci Açık Devre (TP2 ↔ TP4 = OL Sonsuz!)</option>
+          <option value="3">4. CAN-Bus Hattı Kopuk / Açık Devre (TP8 ↔ TP9 = 120 Ω! U0100)</option>
+          <option value="4">5. MG2 Stator Faz U-W Kısa Devresi (TP5 ↔ TP6 = 9.8 mΩ! P0A2F)</option>
+          <option value="5">6. İnvertör Gövdesi Eşpotansiyel Hatası (TP9/Gövde ↔ TP10 = 4850 mΩ!)</option>
+        </select>
+        <span><b>Cihaz Kademesi:</b></span>
+        <select id="webMeterMode" style="width:240px;" onchange="updateWebSchematic()">
+          <option value="0">⚡ DC VOLT (V DC)</option>
+          <option value="1" selected>Ω OHMMETRE (Ω)</option>
+          <option value="2">🔬 4-TELLİ MİLİOHM (mΩ)</option>
+          <option value="3">🛡️ 1000V MEGOHMMETRE (MΩ)</option>
+        </select>
+      </div>
+      <div class="form-row" style="gap:10px;margin-top:8px;flex-wrap:wrap;">
+        <span>🔴 <b>Kırmızı Prob (+):</b></span>
+        <select id="webRedNode" style="width:310px;" onchange="updateWebSchematic()"></select>
+        <span>⚫ <b>Siyah Prob (COM):</b></span>
+        <select id="webBlkNode" style="width:310px;" onchange="updateWebSchematic()"></select>
+      </div>
+      <div id="webMeterLcd" class="lcd-screen"></div>
+      <div id="webMeterExp" class="info-callout pre" style="margin-top:12px;"></div>
+    </div></div>`;
+  const nodes = [
+    "TP1: HV Batarya (+) Çıkışı", "TP2: Servis Fişi & Pyro-Fuse Çıkışı", "TP3: SMR1 Ana (+) / İnvertör HV+",
+    "TP4: SMR3 Ön-Şarj Direnci (30 Ω) Çıkışı", "TP5: MG2 Stator Faz U", "TP6: MG2 Stator Faz W",
+    "TP7: HV Klima Kompresörü Girişi", "TP8: DLC Pin 6 (CAN-H)", "TP9: DLC Pin 14 (CAN-L) / İnvertör Gövdesi", "TP10: Araç Ana Şasisi (GND)"
+  ];
+  const rSel = document.getElementById('webRedNode'), bSel = document.getElementById('webBlkNode');
+  nodes.forEach((n, i) => {
+    rSel.innerHTML += `<option value="${i}" ${i===1?'selected':''}>${n}</option>`;
+    bSel.innerHTML += `<option value="${i}" ${i===3?'selected':''}>${n}</option>`;
+  });
+  updateWebSchematic();
+}
+
+function updateWebSchematic() {
+  const scn = parseInt(document.getElementById('webSchScn')?.value || '0');
+  const mode = parseInt(document.getElementById('webMeterMode')?.value || '1');
+  const r = parseInt(document.getElementById('webRedNode')?.value || '1');
+  const b = parseInt(document.getElementById('webBlkNode')?.value || '3');
+  const a = Math.min(r, b), z = Math.max(r, b);
+  const lcd = document.getElementById('webMeterLcd'), exp = document.getElementById('webMeterExp');
+  if (!lcd || !exp) return;
+
+  if (r === b) { lcd.innerText = '0.00'; exp.innerText = 'İki prob aynı noktada. Farklı iki test noktası seçin.'; return; }
+  if (mode === 0) {
+    lcd.innerText = (a <= 3 && z === 9) ? '0.02 V DC (Şasiden Yalıtımlı)' : '402.4 V DC';
+    exp.innerText = 'DC Volt kademesinde yüksek gerilim bara voltajı kontrol ediliyor.';
+  } else if (mode === 1) {
+    if (a === 1 && z === 3) {
+      lcd.innerText = scn === 2 ? '🚨 OL (AÇIK DEVRE!)' : '30.2 Ω (Sağlam)';
+      exp.innerText = scn === 2 ? 'ARIZA BULUNDU: SMR3 Ön-Şarj direnci (30 Ω) yanmış / açık devre!' : 'SMR3 Ön-Şarj direnci 30.2 Ω sağlam.';
+    } else if (a === 7 && z === 8) {
+      lcd.innerText = scn === 3 ? '🚨 120.4 Ω (HAT KOPUK!)' : '60.1 Ω (Sağlam)';
+      exp.innerText = scn === 3 ? 'ARIZA BULUNDU: CAN-Bus hattında açık devre var (60 Ω yerine 120 Ω)!' : 'CAN-Bus paralel sonlandırma direnci 60.1 Ω sağlam.';
+    } else {
+      lcd.innerText = 'OL (Açık / Yalıtımlı)';
+      exp.innerText = 'Ön-şarj direnci için TP2-TP4, CAN-Bus için TP8-TP9 uçlarını seçin.';
+    }
+  } else if (mode === 2) {
+    if (a === 4 && z === 5) {
+      lcd.innerText = scn === 4 ? '🚨 9.8 mΩ (KISA DEVRE!)' : '16.0 mΩ (Sağlam)';
+      exp.innerText = scn === 4 ? 'ARIZA BULUNDU (P0A2F): MG2 Stator Faz U-W arası 9.8 mΩ (<14.1 mΩ sargı kısa devresi)!' : 'Stator faz-faz direnci 16.0 mΩ (14.1–17.9 mΩ aralığında sağlam).';
+    } else if (a === 8 && z === 9) {
+      lcd.innerText = scn === 5 ? '🚨 4850 mΩ (4.85 Ω > 0.1 Ω!)' : '18.4 mΩ (<100 mΩ Sağlam)';
+      exp.innerText = scn === 5 ? 'ARIZA BULUNDU: ECE-R100 Eşpotansiyel bağlama hatası (>100 mΩ)! Şasi boyasını temizleyin.' : 'ECE-R100 Eşpotansiyel bağlama 18.4 mΩ (<100 mΩ) sağlam.';
+    } else {
+      lcd.innerText = '> 2000 mΩ';
+      exp.innerText = 'Stator miliohm testi için TP5-TP6, Eşpotansiyel bağlama için TP9-TP10 seçin.';
+    }
+  } else {
+    if (a === 6 && z === 9) {
+      lcd.innerText = scn === 1 ? '🚨 0.04 MΩ (40 kΩ KAÇAK!)' : '> 22.0 MΩ (Sağlam)';
+      exp.innerText = scn === 1 ? 'ARIZA BULUNDU (P0AA6): HV Klima Kompresörü (TP7) ile Şasi (TP10) arasında 0.04 MΩ izolasyon kaçağı var!' : '1000V DC İzolasyon testi > 22.0 MΩ sağlam.';
+    } else {
+      lcd.innerText = '> 20.0 MΩ (Yalıtım Sağlam)';
+      exp.innerText = 'İzolasyon kaçağı testi için Kırmızı probu TP7 (HV Klima), Siyah probu TP10 (Şasi) noktasına koyun.';
+    }
+  }
+}
+
+function showSimulators(btn) {
+  if (btn) activateBtn(btn);
+  document.getElementById('content').innerHTML = `<div class="wide-wrap">
+    <div class="box">
+      <h2>📈 Canlı Dijital Depolamalı Osiloskop (DSO) Sinyal Simülatörü</h2>
+      <div class="form-row">
+        <span><b>Sinyal Tipi Seçin:</b></span>
+        <select id="dsoWaveType" style="width:360px;">
+          <option value="0">1. 3 Fazlı Motor Stator (U - V - W, 2 ms/div)</option>
+          <option value="1">2. Resolver Konum Sensörü (Sinüs &amp; Kosinüs 90°, 500 mV/div)</option>
+          <option value="2">3. CAN Bus Sağlam (CAN-H 3.5V / CAN-L 1.5V, 60 Ohm)</option>
+          <option value="3">4. VVT Yağ Kontrol Valfi (OCV %50 Tutma PWM)</option>
+          <option value="4">5. ECT Sensör Glitch (5V Açık Devre / 0V Kısa Devre)</option>
+        </select>
+      </div>
+      <canvas id="dsoCanvas" class="instrument-canvas" width="900" height="280"></canvas>
+    </div>
+    <div class="calc-grid">
+      <div class="box">
+        <h3>🔋 HV Batarya Modül İç Direnç (R = ΔV / I) &amp; P0A80</h3>
+        <div class="form-row"><span>Yüksüz Açık Devre Voltajı (V):</span><input type="number" id="cVoc" value="7.80" step="0.05" oninput="runWebCalcs()"></div>
+        <div class="form-row"><span>Yük Altındaki Voltaj (V):</span><input type="number" id="cVload" value="7.51" step="0.05" oninput="runWebCalcs()"></div>
+        <div class="form-row"><span>Yük Akımı (Amper):</span><input type="number" id="cAmp" value="9.6" step="0.2" oninput="runWebCalcs()"></div>
+        <div id="resBat" class="tip pre"></div>
+      </div>
+      <div class="box">
+        <h3>⚡ Dinamometre HP, Senkron Hız (120F/p) ve EVSE %125</h3>
+        <div class="form-row"><span>Tork (lb-ft) / Devir (RPM):</span><input type="number" id="cTorque" value="250" oninput="runWebCalcs()"><input type="number" id="cRpm" value="5252" oninput="runWebCalcs()"></div>
+        <div class="form-row"><span>Motor Frekans (Hz) / Kutup (p):</span><input type="number" id="cFreq" value="200" oninput="runWebCalcs()"><input type="number" id="cPoles" value="8" oninput="runWebCalcs()"></div>
+        <div class="form-row"><span>EVSE Akımı (A) / Batarya (kWh):</span><input type="number" id="cEvseA" value="40" oninput="runWebCalcs()"><input type="number" id="cKwh" value="75" oninput="runWebCalcs()"></div>
+        <div id="resEng" class="tip pre"></div>
+      </div>
+      <div class="box">
+        <h3>🔍 2025 Kitabı: P0A2F Stator, ECE-R100 &amp; UN 3480</h3>
+        <div class="form-row"><span>Stator Faz-Faz Direnci (mΩ, 20°C):</span><input type="number" id="cStator" value="15.8" step="0.2" oninput="runWebCalcs()"></div>
+        <div class="form-row"><span>ECE-R100 Eşpotansiyel Direnç (mΩ):</span><input type="number" id="cEqBond" value="22.0" step="1" oninput="runWebCalcs()"></div>
+        <div class="form-row"><span>Batarya SoC (%) / Kapasite (Ah):</span><input type="number" id="cSocAir" value="28" oninput="runWebCalcs()"><input type="number" id="cAhRate" value="120" oninput="runWebCalcs()"></div>
+        <div id="resBook2025" class="tip pre"></div>
+      </div>
+    </div></div>`;
+  runWebCalcs();
+  startDsoLoop();
+}
+
+function runWebCalcs() {
+  const voc = parseFloat(document.getElementById('cVoc')?.value || 7.8);
+  const vload = parseFloat(document.getElementById('cVload')?.value || 7.51);
+  const amp = parseFloat(document.getElementById('cAmp')?.value || 9.6);
+  const dv = Math.max(0, voc - vload);
+  const mOhm = (dv / Math.max(0.1, amp)) * 1000;
+  const rBat = document.getElementById('resBat');
+  if (rBat) {
+    rBat.innerText = `Gerilim Düşümü (ΔV): ${dv.toFixed(2)} V\nİç Direnç: ${mOhm.toFixed(1)} mΩ (Miliohm)\nDurum: ${mOhm <= 40 ? '✅ SAĞLAM (Toyota 15-40 mΩ aralığında)' : '❌ YÜKSEK İÇ DİRENÇ (>40 mΩ - P0A80 Riski!)'}`;
+  }
+  const t = parseFloat(document.getElementById('cTorque')?.value || 250);
+  const rpm = parseFloat(document.getElementById('cRpm')?.value || 5252);
+  const f = parseFloat(document.getElementById('cFreq')?.value || 200);
+  const p = parseFloat(document.getElementById('cPoles')?.value || 8);
+  const evseA = parseFloat(document.getElementById('cEvseA')?.value || 40);
+  const kwh = parseFloat(document.getElementById('cKwh')?.value || 75);
+  const hp = (t * rpm) / 5252;
+  const syncRpm = (120 * f) / Math.max(2, p);
+  const breaker = Math.ceil(evseA * 1.25);
+  const rEng = document.getElementById('resEng');
+  if (rEng) {
+    rEng.innerText = `Dinamometre Gücü: ${hp.toFixed(1)} HP (${(hp*0.746).toFixed(1)} kW)\nAC Senkron Motor Hızı: ${syncRpm.toFixed(0)} RPM\nNEC %125 Zorunlu Kesici: ${breaker} A | '3 Kuralı' Menzil: ${(kwh*3).toFixed(0)} Mil`;
+  }
+  const stator = parseFloat(document.getElementById('cStator')?.value || 15.8);
+  const eqBond = parseFloat(document.getElementById('cEqBond')?.value || 22);
+  const socAir = parseFloat(document.getElementById('cSocAir')?.value || 28);
+  const ahRate = parseFloat(document.getElementById('cAhRate')?.value || 120);
+  const r2025 = document.getElementById('resBook2025');
+  if (r2025) {
+    const stOk = (stator >= 14.1 && stator <= 17.9) ? '✅ SAĞLAM (14.1-17.9 mΩ)' : (stator < 14.1 ? '❌ KISA DEVRE (<14.1 mΩ - P0A2F!)' : '❌ YÜKSEK DİRENÇ (>17.9 mΩ)');
+    const eqOk = eqBond < 100 ? `✅ UYGUN (${eqBond.toFixed(1)} mΩ < 100 mΩ / 0.1 Ω)` : `❌ BAŞARISIZ (≥100 mΩ / 0.1 Ω - Şasiyi temizle!)`;
+    const unOk = socAir <= 30 ? '✅ UN 3480 Hava Kargo UYGUN (≤%30 SoC)' : '❌ UN 3480 Hava Kargo YASAK (>%30 SoC)';
+    r2025.innerText = `P0A2F Stator (20°C): ${stOk}\nECE-R100 Eşpotansiyel: ${eqOk}\nLojistik: ${unOk} | 1C=${ahRate}A, 2C=${ahRate*2}A, C5=${(ahRate*0.2).toFixed(1)}A`;
+  }
+}
+
+function startDsoLoop() {
+  const cvs = document.getElementById('dsoCanvas');
+  if (!cvs) return;
+  const ctx = cvs.getContext('2d');
+  function frame() {
+    if (!document.getElementById('dsoCanvas')) return;
+    dsoPhase += 0.08;
+    const w = cvs.width, h = cvs.height, mid = h / 2;
+    ctx.fillStyle = '#161e2e';
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = '#24344d';
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= 10; i++) { ctx.beginPath(); ctx.moveTo((w*i)/10, 0); ctx.lineTo((w*i)/10, h); ctx.stroke(); }
+    for (let j = 0; j <= 8; j++) { ctx.beginPath(); ctx.moveTo(0, (h*j)/8); ctx.lineTo(w, (h*j)/8); ctx.stroke(); }
+
+    const mode = parseInt(document.getElementById('dsoWaveType')?.value || '0');
+    const drawLine = (fn, col) => {
+      ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.beginPath();
+      for (let x = 0; x < w; x++) { const y = mid + fn(x); if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+      ctx.stroke();
+    };
+    if (mode === 0) {
+      drawLine(x => Math.sin(x*0.03 + dsoPhase)*90, '#f97316');
+      drawLine(x => Math.sin(x*0.03 + dsoPhase - 2.094)*90, '#38bdf8');
+      drawLine(x => Math.sin(x*0.03 + dsoPhase - 4.188)*90, '#34d399');
+    } else if (mode === 1) {
+      drawLine(x => Math.sin(x*0.3 + dsoPhase*2)*Math.sin(x*0.02 + dsoPhase)*65 - 55, '#38bdf8');
+      drawLine(x => Math.sin(x*0.3 + dsoPhase*2)*Math.cos(x*0.02 + dsoPhase)*65 + 55, '#34d399');
+    } else if (mode === 2) {
+      drawLine(x => (Math.floor((x + dsoPhase*25)/35) % 3 === 0) ? -75 : -15, '#34d399');
+      drawLine(x => (Math.floor((x + dsoPhase*25)/35) % 3 === 0) ? 75 : 15, '#fde047');
+    } else if (mode === 3) {
+      drawLine(x => ((x + dsoPhase*20) % 70 < 35) ? -80 : 80, '#38bdf8');
+    } else {
+      drawLine(x => { const p = (x + dsoPhase*25) % w; if (p > 200 && p < 215) return -115; if (p > 500 && p < 515) return 115; return 0; }, '#f97316');
+    }
+    dsoAnimId = requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+function showExam(btn) {
+  if (btn) activateBtn(btn);
+  let html = `<div class="reader-wrap"><div class="box"><h2>🎓 ${window.EV_DB.questions.length} Soruluk ASE L3 &amp; 2025 Sertifika Sınavı</h2><p class="subtitle">Seçeneğe tıklayarak doğru cevabı ve detaylı teknik açıklamasını anında görebilirsiniz.</p></div>`;
+  window.EV_DB.questions.forEach((q, idx) => {
+    html += `<div class="box"><h3>Soru ${q.num} (${q.src})</h3><p style="margin-bottom:12px;font-weight:600;color:var(--text-primary);">${q.q}</p>
+      <button class="opt-btn" onclick="checkAns(this,'A','${q.ans}',${idx})">${q.a}</button>
+      <button class="opt-btn" onclick="checkAns(this,'B','${q.ans}',${idx})">${q.b}</button>
+      <button class="opt-btn" onclick="checkAns(this,'C','${q.ans}',${idx})">${q.c}</button>
+      <button class="opt-btn" onclick="checkAns(this,'D','${q.ans}',${idx})">${q.d}</button>
+      <div id="exp-${idx}" class="tip pre" style="display:none;margin-top:10px;"><b>✅ Doğru Cevap (${q.ans}):</b> ${q.exp}</div></div>`;
+  });
+  html += `</div>`;
+  document.getElementById('content').innerHTML = html;
+}
+
+function checkAns(btn, chosen, correct, idx) {
+  btn.classList.add(chosen === correct ? 'correct' : 'wrong');
+  document.getElementById('exp-' + idx).style.display = 'block';
+}
+
+function showGlossary(btn) {
+  if (btn) activateBtn(btn);
+  let html = `<div class="reader-wrap"><div class="box"><h2>📖 EV &amp; HEV Teknik Terimler Sözlüğü</h2><p class="subtitle">${window.EV_DB.glossary.length} temel terim ve kısaltma</p></div>`;
+  window.EV_DB.glossary.forEach(g => {
+    html += `<div class="box"><h3>${g.term} — ${g.tr} <span style="color:var(--text-muted);font-size:13px;font-weight:500;">(${g.eng})</span></h3><div class="pre">${g.def}</div></div>`;
+  });
+  html += `</div>`;
+  document.getElementById('content').innerHTML = html;
+}
+
+function showSensor(i, btn) {
+  activateBtn(btn);
+  currentSensorIdx = i;
+  const sensors = window.EV_DB.sensors || [];
+  const s = sensors[i];
+  if (!s) return;
+  const dtcBadges = (s.dtcs || []).map(d => `<span class="badge badge-danger">🚨 ${d}</span>`).join('');
+  document.getElementById('content').innerHTML = `<div class="reader-wrap">
+    <div class="box">
+      <h2>📡 [${s.id}] ${s.name}</h2>
+      <p class="subtitle">${s.eng}</p>
+      <span class="badge">📂 ${s.cat}</span>
+      <span class="badge">🚗 ${s.zone}</span>
+      ${dtcBadges}
+      <h3>🗺️ Tıklanabilir Araç Sensör Haritası</h3>
+      <canvas id="sensorMapCanvas" class="map-canvas" width="920" height="245"></canvas>
+    </div>
+    <div class="box">
+      <h3>📍 1. Araç Üzerindeki Konumu</h3>
+      <div class="info-callout pre"><b>${s.loc}</b></div>
+      <h3>🎯 2. Bu Sensör Ne İşe Yarar?</h3>
+      <div class="pre">${s.what}</div>
+      <h3>⚙️ 3. Nasıl Çalışır?</h3>
+      <p style="color:var(--accent-text);font-weight:700;margin-bottom:6px;">Sensör Teknolojisi: ${s.type}</p>
+      <div class="pre">${s.how}</div>
+      <h3>🔌 4. Soket Pin-Out Yapısı</h3>
+      <div class="info-callout pre">${s.pinout}</div>
+      <h3>📏 5. Normal Ölçüm Değerleri</h3>
+      <div class="tip pre">${s.specs}</div>
+      <h3>🚨 6. Arıza Belirtileri ve DTC Kodları</h3>
+      <div class="warn pre">${s.symp}</div>
+      <h3>🛠️ 7. Multimetre, DSO ve Tarama Cihazı Testi</h3>
+      <div class="pre">${s.test}</div>
+    </div></div>`;
+  drawWebVehicleSensorMap(i);
+}
+
+function drawWebVehicleSensorMap(selectedIdx) {
+  const cvs = document.getElementById('sensorMapCanvas');
+  if (!cvs) return;
+  const ctx = cvs.getContext('2d');
+  const sensors = window.EV_DB.sensors || [];
+  const w = cvs.width, h = cvs.height;
+  const isDark = (document.documentElement.dataset.theme === 'dark');
+
+  ctx.fillStyle = isDark ? '#172031' : '#f8fafc';
+  ctx.fillRect(0, 0, w, h);
+
+  const cx = 40, cy = 22, cw = w - 80, ch = h - 48;
+  ctx.fillStyle = isDark ? '#1e293b' : '#ffffff';
+  ctx.strokeStyle = isDark ? '#475569' : '#cbd5e1';
+  ctx.lineWidth = 2;
+  ctx.fillRect(cx, cy, cw, ch);
+  ctx.strokeRect(cx, cy, cw, ch);
+
+  const zones = [
+    { x: cx + 6, w: cw * 0.08, col: isDark ? '#c084fc' : '#7c3aed', lbl: 'ÖN RADAR' },
+    { x: cx + cw * 0.10, w: cw * 0.24, col: isDark ? '#60a5fa' : '#2563eb', lbl: 'ÖN KAPUT (PCU/MG/eCVT)' },
+    { x: cx + cw * 0.35, w: cw * 0.15, col: isDark ? '#34d399' : '#059669', lbl: 'KABİN/PEDAL' },
+    { x: cx + cw * 0.51, w: cw * 0.28, col: isDark ? '#fb923c' : '#ea580c', lbl: 'HV BATARYA & BDU' },
+    { x: cx + cw * 0.80, w: cw * 0.19, col: isDark ? '#fbbf24' : '#d97706', lbl: 'ŞARJ / ARKA' }
+  ];
+  zones.forEach(z => {
+    ctx.strokeStyle = z.col;
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(z.x, cy + 8, z.w, ch - 16);
+    ctx.fillStyle = z.col;
+    ctx.font = 'bold 10px Segoe UI';
+    ctx.fillText(z.lbl, z.x + 5, cy + 20);
+  });
+
+  ctx.strokeStyle = isDark ? '#f97316' : '#ea580c';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(cx + cw * 0.51, cy + ch / 2);
+  ctx.lineTo(cx + cw * 0.34, cy + ch / 2);
+  ctx.stroke();
+
+  const hits = [];
+  sensors.forEach((sn, idx) => {
+    const px = cx + sn.mx * cw;
+    const py = Math.max(cy + 14, Math.min(cy + ch - 14, cy + ((sn.my - 0.10) / 0.50) * ch));
+    const sel = (idx === selectedIdx);
+    const r = sel ? 12 : 8.5;
+    hits.push({ idx, px, py, r: 13 });
+
+    if (sel) {
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(px, py, 16, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.fillStyle = sel ? '#ea580c' : '#2563eb';
+    ctx.beginPath();
+    ctx.arc(px, py, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 9px Segoe UI';
+    const num = sn.id.replace('SNS-', '');
+    ctx.fillText(num, px - 5, py + 3);
+  });
+
+  cvs.onclick = (ev) => {
+    const rect = cvs.getBoundingClientRect();
+    const mx = (ev.clientX - rect.left) * (cvs.width / rect.width);
+    const my = (ev.clientY - rect.top) * (cvs.height / rect.height);
+    for (const h of hits) {
+      const dx = mx - h.px, dy = my - h.py;
+      if (dx * dx + dy * dy <= h.r * h.r) {
+        const btns = document.querySelectorAll('#sidebar .item-btn');
+        showSensor(h.idx, btns[h.idx]);
+        break;
+      }
+    }
+  };
+}
+
+function onSearch(q) {
+  q = q.trim().toLowerCase();
+  if (!q) { renderSidebar(); return; }
+  const db = window.EV_DB;
+  let res = `<div class="reader-wrap"><div class="box"><h2>🔍 '${q}' İçin Tüm Veritabanı Arama Sonuçları</h2></div>`;
+  (db.sensors || []).filter(sn => (sn.id + ' ' + sn.name + ' ' + sn.eng + ' ' + sn.loc + ' ' + sn.what + ' ' + sn.pinout + ' ' + sn.test).toLowerCase().includes(q)).forEach(sn => {
+    res += `<div class="box"><h3>📡 [SENSÖR] [${sn.id}] ${sn.name} (${sn.zone})</h3><div class="pre"><b>📍 Konum:</b> ${sn.loc}\n\n<b>🎯 Görevi:</b> ${sn.what}\n\n<b>🔌 Pin-Out:</b> ${sn.pinout}\n\n<b>🛠️ Test:</b> ${sn.test}</div></div>`;
+  });
+  (db.scenarios || []).filter(s => (s.title + s.vehicle + s.complaint + s.exp).toLowerCase().includes(q)).forEach(s => {
+    res += `<div class="box"><h3>🎮 [SANAL ARIZA SENARYOSU] ${s.title} (${s.vehicle})</h3><div class="pre"><b>Şikayet:</b> ${s.complaint}\n\n<b>Kök Neden ve Çözüm:</b> ${s.exp}</div></div>`;
+  });
+  (db.cases || []).filter(cs => (cs.title + cs.vehicle + cs.complaint + cs.cause + cs.correction + cs.lesson).toLowerCase().includes(q)).forEach(cs => {
+    res += `<div class="box"><h3>📋 [3C SAHA VAKASI] ${cs.title} (${cs.vehicle})</h3><div class="pre"><b>Şikayet:</b> ${cs.complaint}\n\n<b>Kök Neden:</b> ${cs.cause}\n\n<b>Düzeltme:</b> ${cs.correction}\n\n<b>Teknik Ders:</b> ${cs.lesson}</div></div>`;
+  });
+  db.parts.filter(p => (p.name + p.what + p.how + p.values).toLowerCase().includes(q)).forEach(p => {
+    res += `<div class="box"><h3>⚙️ [PARÇA] ${p.name}</h3><div class="pre">${p.what}\n\n<b>Nasıl Çalışır:</b> ${p.how}\n<b>Test &amp; Tamir:</b> ${p.test}</div></div>`;
+  });
+  db.dtcs.filter(d => (d.code + d.title + d.desc + d.fix).toLowerCase().includes(q)).forEach(d => {
+    res += `<div class="box"><h3>🚨 [DTC] ${d.code} — ${d.title}</h3><div class="pre">${d.desc}\n\n<b>Çözüm:</b> ${d.fix}</div></div>`;
+  });
+  db.repairs.filter(r => (r.title + r.symptoms + r.steps.join(' ')).toLowerCase().includes(q)).forEach(r => {
+    res += `<div class="box"><h3>🔧 [TAMİR REHBERİ] ${r.title}</h3><div class="pre">${r.steps.join('\n')}</div></div>`;
+  });
+  db.chapters.filter(c => (c.title + c.overview + c.howItWorks + c.sections.map(s => s.title + s.content).join(' ')).toLowerCase().includes(q)).forEach(c => {
+    res += `<div class="box"><h3>📘 [BÖLÜM] ${c.title}</h3><div class="pre">${c.overview}\n\n${c.howItWorks}</div></div>`;
+  });
+  res += `</div>`;
+  document.getElementById('content').innerHTML = res;
+}
+
+window.onload = () => {
+  applySavedTheme();
+  switchTab(0);
+};
+</script>
+</body>
+</html>

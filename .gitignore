@@ -1,0 +1,23 @@
+# Eski yedek ve otomatik üretilen test raporları
+*.old.exe
+self_test_report.txt
+
+# Derlenmiş .exe dosyasını repoya koymak yerine sadece GitHub Releases üzerinden
+# paylaşmak istersen aşağıdaki satırın başındaki '#' işaretini kaldırabilirsin:
+# *.exe
+
+# Visual Studio / IDE / Derleyici geçici dosyaları
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.pdb
+*.log
+*.tmp
+
+# Windows sistem dosyaları
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
